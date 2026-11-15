@@ -2,11 +2,14 @@
 import exemplarPhoto from '../assets/images/copperplate-capitals-exemplar.jpg';
 import practicePhoto from '../assets/images/mindful-words-practice-page.jpg';
 import ServiceSection from './ServiceSection.astro';
+import { headingLevels } from './services';
 import { tones, type Tone } from './tones';
 
 const tone: Tone = 'cream';
 const colours = tones[tone];
 const green = tones.green;
+// h2 and h3 on this service's own page, under its h1 title, and h3 and h4 on the homepage.
+const [, Subheading, ProgrammeHeading] = headingLevels('tuition', Astro.url);
 
 // The client's tuition copy and prices, from the original site. Its supplies list, online setup requirements and
 // materials notes are for students who have booked, so they are left for the enquiry rather than the homepage.
@@ -75,7 +78,7 @@ const programmes = [
   }
 ];
 
-const subheading = 'text-[1.75rem] leading-tight lg:text-[2rem]';
+const subheadingClass = 'text-[1.75rem] leading-tight lg:text-[2rem]';
 const bodyText = 'text-lg leading-[1.65] font-medium text-pretty lg:text-[1.1875rem]';
 ---
 
@@ -106,7 +109,7 @@ const bodyText = 'text-lg leading-[1.65] font-medium text-pretty lg:text-[1.1875
 
   <div slot="more" class="space-y-16 lg:space-y-20">
     <div>
-      <h3 class={subheading}>What Every Package Includes</h3>
+      <Subheading class={subheadingClass}>What Every Package Includes</Subheading>
       <span class:list={['mt-4 block h-px w-12', colours.rule]} aria-hidden="true"></span>
       <p class:list={['mt-5 max-w-[40rem]', bodyText, colours.body]}>
         When you enrol in a Copperplate tuition program, you receive comprehensive instructional support designed to build
@@ -125,7 +128,7 @@ const bodyText = 'text-lg leading-[1.65] font-medium text-pretty lg:text-[1.1875
     </div>
 
     <div>
-      <h3 class={subheading}>Tuition Options &amp; Investment</h3>
+      <Subheading class={subheadingClass}>Tuition Options &amp; Investment</Subheading>
       <span class:list={['mt-4 block h-px w-12', colours.rule]} aria-hidden="true"></span>
       {/* The price cards are green so the figures stand out against the cream section. */}
       <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
@@ -133,7 +136,7 @@ const bodyText = 'text-lg leading-[1.65] font-medium text-pretty lg:text-[1.1875
           programmes.map(({ name, duration, forWhom, points, prices }) => (
             <li class:list={['p-6 sm:p-9', green.section]}>
               <p class:list={['font-sans text-xs font-medium tracking-[0.2em] uppercase', green.label]}>{duration}</p>
-              <h4 class="mt-2 text-[1.75rem] leading-tight lg:text-[2rem]">{name}</h4>
+              <ProgrammeHeading class="mt-2 text-[1.75rem] leading-tight lg:text-[2rem]">{name}</ProgrammeHeading>
               <p class:list={['mt-3', bodyText, green.body]}>{forWhom}</p>
               <ul class:list={['mt-5 space-y-2', bodyText, green.body]}>
                 {points.map((point) => (

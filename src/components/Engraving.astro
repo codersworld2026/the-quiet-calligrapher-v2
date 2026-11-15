@@ -2,10 +2,13 @@
 import candlePhoto from '../assets/images/engraved-candle-kayleigh.jpg';
 import compactPhoto from '../assets/images/engraved-compact-erica.jpg';
 import ServiceSection from './ServiceSection.astro';
+import { headingLevels } from './services';
 import { tones, type Tone } from './tones';
 
 const tone: Tone = 'green';
 const colours = tones[tone];
+// h2 on this service's own page, under its h1 title, and h3 on the homepage.
+const [, Subheading] = headingLevels('engraving', Astro.url);
 
 const keepsakes = [
   {
@@ -76,7 +79,7 @@ const surfaces = [
     {
       surfaces.map(({ title, label, text }) => (
         <li>
-          <h3 class="text-[1.625rem] leading-tight text-balance lg:text-[1.875rem]">{title}</h3>
+          <Subheading class="text-[1.625rem] leading-tight text-balance lg:text-[1.875rem]">{title}</Subheading>
           <span class:list={['mt-4 block h-px w-10', colours.rule]} aria-hidden="true" />
           <p
             class:list={[
