@@ -37,5 +37,10 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
       })
     );
   }
-  return redirect(`/collection/admin?notice=${found ? 'saved' : 'missing'}#photo-${id}`, 303);
+  // Back to the photo just saved. Only a found photo's id goes into the address: it's one the store gave, whereas a
+  // made-up one could hold characters an address can't.
+  return redirect(
+    found ? `/collection/admin?notice=saved#photo-${encodeURIComponent(id)}` : '/collection/admin?notice=missing',
+    303
+  );
 };
