@@ -3,10 +3,11 @@ import Contact from '../components/Contact.astro';
 import Layout from '../layouts/Layout.astro';
 
 // The site's privacy notice, which UK data protection law asks for because the enquiry form collects names and contact
-// details. It also covers cookies: the site sets none of its own, and hCaptcha's security cookie needs no consent, so
-// there's no cookie banner. Update `updated` whenever the wording changes, and this page whenever a service that
-// handles visitors' details (the form, the "I am human" check, email or hosting) is added or changed.
-const updated = '22 October 2026';
+// details. It also covers cookies: the site's only cookie keeps Aliya signed in to The Collection, and that and
+// hCaptcha's security cookie are strictly necessary, so they need no consent and there's no cookie banner. Update
+// `updated` whenever the wording changes, and this page whenever a service that handles visitors' details (the form,
+// the "I am human" check, email or hosting) is added or changed.
+const updated = '15 November 2026';
 const email = 'hello@thequietcalligrapher.com';
 
 const linkClass =
@@ -43,6 +44,11 @@ const linkClass =
         whatever your email contains.
       </p>
       <p>We don’t ask for anything else, and this website doesn’t follow you as you browse it.</p>
+      <p>
+        If someone tries to sign in to Aliya’s page for The Collection with the wrong password, the website records a
+        scrambled form of their IP address (not the address itself), so that anyone guessing can be stopped. Records over
+        an hour old are cleared the next time anyone signs in.
+      </p>
 
       <h2>How we use it</h2>
       <p>
@@ -111,8 +117,9 @@ const linkClass =
 
       <h2>Cookies</h2>
       <p>
-        This website doesn’t set any cookies of its own, and it doesn’t use analytics, advertising or social media
-        trackers.
+        This website doesn’t use analytics, advertising or social media trackers, and visitors get no cookies from it.
+        Its one cookie is for Aliya: when she signs in to add photos to The Collection, a cookie keeps her signed in on
+        that device for up to 14 days. It’s strictly necessary for signing in, so it doesn’t need consent.
       </p>
       <p>
         When you scroll down to the enquiry form, hCaptcha’s “I am human” check loads. hCaptcha and Cloudflare, which
