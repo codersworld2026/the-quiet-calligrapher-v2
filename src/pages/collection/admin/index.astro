@@ -262,7 +262,7 @@ const smallButton =
         canvas.getContext('2d')!.drawImage(image, 0, 0, width, height);
         for (const quality of [0.86, 0.78, 0.7, 0.6]) {
           const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
-          if (blob && blob.size <= MAX_BYTES) return { blob, width, height };
+          if (blob && blob.size <= MAX_BYTES) return blob;
         }
         throw new Error('too large');
       } finally {
@@ -288,11 +288,8 @@ const smallButton =
       for (const [index, file] of files.entries()) {
         status.textContent = `Adding ${index + 1} of ${files.length}…`;
         try {
-          const { blob, width, height } = await shrink(file);
           const data = new FormData();
-          data.set('photo', blob, 'photo.jpg');
-          data.set('width', String(width));
-          data.set('height', String(height));
+          data.set('photo', await shrink(file), 'photo.jpg');
           data.set('category', category.value);
           data.set('caption', caption.value);
           const response = await fetch('/collection/admin/upload', { method: 'POST', body: data });
