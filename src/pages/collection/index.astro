@@ -30,7 +30,7 @@ const chosen = filters.find(({ id }) => id === Astro.url.searchParams.get('categ
 const shown = chosen ? pieces.filter((piece) => piece.category === chosen) : pieces;
 
 const filterClass =
-  'inline-flex min-h-11 items-center gap-2 border px-4 font-sans text-[0.6875rem] font-medium tracking-[0.18em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700';
+  'inline-flex min-h-11 shrink-0 items-center gap-2 border px-4 whitespace-nowrap font-sans text-xs font-medium tracking-[0.18em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700';
 ---
 
 <Layout
@@ -60,9 +60,19 @@ const filterClass =
 
   <section aria-label="Photos" class="bg-cream-100 px-gutter py-12 sm:py-16 lg:py-20">
     <div class="mx-auto max-w-[77rem]">
+      {/*
+        On phones the categories scroll sideways in one row that runs to the screen's edges, rather than stacking up and
+        pushing the photos down; from 640px they wrap. Buttons fade out at the edges, so it's clear there are more, and the
+        fades cover only the side padding once the row is scrolled to either end. The padding stops focus outlines being
+        cut off.
+      */}
       {
         filters.length > 1 && (
-          <nav aria-label="Categories" class="mb-10 flex flex-wrap gap-2">
+          <nav
+            aria-label="Categories"
+            data-categories
+            class="-mx-gutter -mt-1 mb-9 flex gap-2 overflow-x-auto px-gutter py-1 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,transparent,black_var(--spacing-gutter),black_calc(100%-var(--spacing-gutter)),transparent)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+          >
             <a
               href="/collection"
               aria-current={!chosen ? 'page' : undefined}
@@ -71,7 +81,7 @@ const filterClass =
                 !chosen ? 'border-forest-900 bg-forest-900 text-cream-50' : 'border-gold-500 text-gold-700 hover:border-gold-700'
               ]}
             >
-              All <span class="opacity-70">{pieces.length}</span>
+              All <span class="font-normal">{pieces.length}</span>
             </a>
             {filters.map(({ id, label, count }) => (
               <a
@@ -84,7 +94,7 @@ const filterClass =
                     : 'border-gold-500 text-gold-700 hover:border-gold-700'
                 ]}
               >
-                {label} <span class="opacity-70">{count}</span>
+                {label} <span class="font-normal">{count}</span>
               </a>
             ))}
           </nav>
@@ -156,6 +166,14 @@ const filterClass =
 </Layout>
 
 <script>
+  // On phones the categories scroll sideways, so the chosen one is brought into view.
+  const row = document.querySelector<HTMLElement>('[data-categories]');
+  const current = row?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (row && current) {
+    const offset = current.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    row.scrollLeft += offset - (row.clientWidth - current.offsetWidth) / 2;
+  }
+
   // Tapping a photo opens it larger over the page; Escape, the close button or tapping outside it closes it. Without
   // the script, the link opens the large photo on its own.
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
