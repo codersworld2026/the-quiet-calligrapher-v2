@@ -53,7 +53,7 @@ def render_still(r, src, p):
 clips = edit / "clips_graded"; clips.mkdir(exist_ok=True)
 paths = []
 for i, r in enumerate(edl["ranges"]):
-    src = base / edl["sources"][r["source"]]
+    src = base / Path(edl["sources"][r["source"]]).expanduser()  # sources may start with ~ (the home folder)
     p = clips / f"shot_{i}_{r['source']}.mp4"
     if r.get("type") == "still":
         render_still(r, src, p)
