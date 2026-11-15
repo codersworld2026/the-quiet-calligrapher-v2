@@ -13,13 +13,15 @@ interface Props {
   // Any other page's title and description. The homepage leaves both out and gets the business's own.
   title?: string;
   description?: string;
+  // Keeps the page out of search results, such as the "page not found" page.
+  noindex?: boolean;
 }
 
 const siteName = 'The Quiet Calligrapher';
 const homeDescription =
   'Copperplate calligraphy by Aliya in Birmingham: event stationery, engraving and personalisation, bespoke artwork, workshops and 1-on-1 tuition.';
 
-const { service } = Astro.props;
+const { service, noindex } = Astro.props;
 const title = service?.pageTitle ?? Astro.props.title;
 const description = service?.description ?? Astro.props.description ?? homeDescription;
 const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | Bespoke Calligraphy in Birmingham`;
@@ -85,7 +87,7 @@ const structuredData = {
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     {/* Proves ownership to Google Search Console. Removing it would undo the verification. */}
     <meta name="google-site-verification" content="Mh7SMeHaDEk6Q2gKp8qDWgv9omGOwE6noFRb82McmZc" />
     <meta property="og:type" content="website" />

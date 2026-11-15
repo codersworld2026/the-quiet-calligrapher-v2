@@ -1,0 +1,50 @@
+---
+import Contact from '../components/Contact.astro';
+import { services } from '../components/services';
+import { tones } from '../components/tones';
+import Layout from '../layouts/Layout.astro';
+
+// The page for an address that doesn't exist, such as a mistyped or out-of-date link: the way back to the homepage,
+// each service's page and The Collection, then the enquiry form, as on every page.
+const links = [
+  { href: '/', label: 'Home' },
+  ...services.map(({ slug, label }) => ({ href: `/${slug}`, label })),
+  { href: '/collection', label: 'The Collection' }
+];
+---
+
+<Layout
+  title="Page not found"
+  description="This page couldn’t be found. Find Aliya’s calligraphy services, The Collection and the enquiry form from here."
+  noindex
+>
+  <section aria-labelledby="not-found-heading" class="bg-forest-900 px-gutter py-20 text-cream-50 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[77rem]">
+      <span class="block h-px w-16 bg-gold-400" aria-hidden="true"></span>
+      <h1 id="not-found-heading" class="mt-6 text-[2.75rem] leading-tight sm:text-6xl lg:text-[4rem]">Page not found</h1>
+      <p class="mt-3 max-w-[34rem] text-xl leading-snug font-medium text-cream-100/85 sm:text-2xl">
+        This page may have moved, or the address may have a typo. These will take you where you need to go.
+      </p>
+      <nav aria-label="Pages" class="mt-10 sm:mt-12">
+        <ul class="flex flex-wrap gap-3">
+          {
+            links.map(({ href, label }) => (
+              <li>
+                <a
+                  href={href}
+                  class:list={[
+                    'inline-flex min-h-12 items-center border px-5 font-sans text-[0.75rem] font-medium tracking-[0.2em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2',
+                    tones.green.button
+                  ]}
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <Contact />
+</Layout>
