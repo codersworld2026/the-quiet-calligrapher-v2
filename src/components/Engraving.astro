@@ -1,46 +1,21 @@
 ---
-import candlePhoto from '../assets/images/engraved-candle-kayleigh.jpg';
-import compactPhoto from '../assets/images/engraved-compact-erica.jpg';
+import perfumePhoto from '../assets/images/engraved-perfume-father-of-the-bride.jpg';
+import tumblerPhoto from '../assets/images/engraved-tumbler-sienna.jpg';
 import ServiceSection from './ServiceSection.astro';
-import { headingLevels } from './services';
 import { tones, type Tone } from './tones';
 
 const tone: Tone = 'green';
 const colours = tones[tone];
-// h2 on this service's own page, under its h1 title, and h3 on the homepage.
-const [, Subheading] = headingLevels('engraving', Astro.url);
 
-const keepsakes = [
+// Aliya's own words, as she sent them. An invisible word joiner before each dash stops a line starting with one.
+const offers = [
   {
-    name: 'Keepsake Engraving',
-    text: 'Make a gift truly unforgettable. Perfume bottles and special keepsakes are hand-engraved and filled with rich gold, silver, or black wax.'
+    name: 'Live Events & Brand Activations',
+    text: 'Bring a touch of hand-crafted artistry to your event with interactive, on-site personalisation⁠—including hand engraving, hot foiling, dip-pen calligraphy and brush pen lettering⁠—for brand activations, special days and memorable keepsakes. Available for half-day and full-day events.'
   },
   {
-    name: 'Live Event Favours',
-    text: 'I will be stationed on your wedding day to personally engrave favours for your guests, offering a memorable, interactive experience and a unique thank-you keepsake.'
-  }
-];
-
-const surfaces = [
-  {
-    title: 'Custom Glass & Mirror Engraving',
-    label: 'Permanent Hand Engraving',
-    text: 'Precision-crafted permanent engraving on perfume bottles, glassware, mirrors, and other hard surfaces, finished with an optional gold, silver, or black wax fill.'
-  },
-  {
-    title: 'Metal & Wood Engraving',
-    label: 'Bespoke Hard-Surface Engraving',
-    text: 'Elegant, permanent hand engraving tailored for metal keepsakes, compacts, wooden boxes, and luxury gift items.'
-  },
-  {
-    title: 'Hot Foiling on Leather Goods',
-    label: 'Personalised Gold & Silver Foil',
-    text: 'Stunning, heat-pressed foil lettering applied to leather goods such as journals, luggage tags, pouches, and wallets.'
-  },
-  {
-    title: 'Brush Marker & Paint Pen Personalisation',
-    label: 'Non-Engraved Surface Styling',
-    text: 'Hand-lettered customisation using high-quality brush markers and paint pens, perfect for fabrics, ribbons, and items that cannot be engraved.'
+    name: 'Bespoke Gifts & Surface Personalisation',
+    text: 'Hand-engraved glass, mirrors, metal, and wood (with optional gold, silver, or black wax fill), alongside gold and silver hot foiling on leather and accessories for unforgettable presents. Simply send your items to the studio, where I will personalise them by hand and return them ready to gift.'
   }
 ];
 ---
@@ -50,19 +25,18 @@ const surfaces = [
   tone={tone}
   photos={[
     {
-      src: compactPhoto,
-      alt: '“Erica” hand-engraved in silver Copperplate script across the lid of a black Chanel compact, resting on a white marble tray.',
-      crop: 'object-[50%_41%]'
+      src: perfumePhoto,
+      alt: '“Father of the Bride” hand-engraved in silver Copperplate script on a square perfume bottle, resting in a white marble tray on black satin.'
     },
     {
-      src: candlePhoto,
-      alt: '“Kayleigh” hand-engraved in Copperplate script on the olive-green glass of a Gingerlily scented candle, resting on white satin.'
+      src: tumblerPhoto,
+      alt: '“Sienna” hand-engraved in Copperplate script on a white Stanley tumbler, resting on white satin.'
     }
   ]}
 >
-  <dl class="space-y-5">
+  <dl class="space-y-6">
     {
-      keepsakes.map(({ name, text }) => (
+      offers.map(({ name, text }) => (
         <div>
           <dt class:list={['font-sans text-xs font-medium tracking-[0.2em] uppercase', colours.label]}>{name}</dt>
           <dd class="mt-2">{text}</dd>
@@ -70,27 +44,4 @@ const surfaces = [
       ))
     }
   </dl>
-  <p>
-    Elevate your brand activations, product launches, and corporate functions with interactive, on-site personalisation
-    that leaves a lasting impression on your guests.
-  </p>
-
-  <ul slot="more" class="grid gap-x-16 gap-y-12 md:grid-cols-2 lg:gap-y-14">
-    {
-      surfaces.map(({ title, label, text }) => (
-        <li>
-          <Subheading class="text-[1.625rem] leading-tight text-balance lg:text-[1.875rem]">{title}</Subheading>
-          <span class:list={['mt-4 block h-px w-10', colours.rule]} aria-hidden="true" />
-          <p
-            class:list={[
-              'mt-4 max-w-[34rem] text-lg leading-[1.65] font-medium text-pretty lg:text-[1.1875rem]',
-              colours.body
-            ]}
-          >
-            <strong class:list={['font-semibold', colours.strong]}>{label}:</strong> {text}
-          </p>
-        </li>
-      ))
-    }
-  </ul>
 </ServiceSection>
